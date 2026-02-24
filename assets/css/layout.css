@@ -1,0 +1,310 @@
+/* ======================================================
+   GLOBAL
+====================================================== */
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    font-family: Segoe UI, Arial, sans-serif;
+    background: #f3f4f5;
+}
+
+.app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.main {
+    display: flex;
+    flex: 1;
+}
+
+/* ======================================================
+   TOPBAR (PROFESSIONAL FIXED)
+====================================================== */
+
+.topbar {
+    position: fixed;
+    top: 0;
+    left: 0px;
+    /* Sesuaikan dengan lebar sidebar */
+    right: 0;
+    height: 60px;
+
+    background: #cc2f90;
+    border-bottom: 1px solid #e5e7eb;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 20px;
+
+    z-index: 1000;
+    transition: left .3s ease;
+}
+
+/* Jika sidebar collapse */
+.sidebar-collapsed .topbar {
+    left: 80px;
+}
+
+.topbar-title {
+    font-weight: 600;
+    font-size: 16px;
+}
+
+/* ======================================================
+   USER MENU
+====================================================== */
+
+.user-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.topbar-datetime {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin-right: 6px;
+}
+
+#greetingText {
+    font-size: 11px;
+    color: #777;
+}
+
+#clockText {
+    font-size: 14px;
+    font-weight: 700;
+    color: #222;
+}
+
+/* ======================================================
+   AVATAR
+====================================================== */
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #1abc9c;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: 600;
+    cursor: pointer;
+
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    transition: .2s;
+}
+
+.avatar:hover {
+    transform: scale(1.05);
+}
+
+/* ======================================================
+   DROPDOWN (FIXED STACKING SAFE)
+====================================================== */
+
+.dropdown {
+    position: absolute;
+    top: 55px;
+    right: 0;
+
+    width: 220px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+
+    z-index: 2000;
+
+    animation: fadeIn .15s ease;
+}
+
+.dropdown.hidden {
+    display: none;
+}
+
+.dropdown-user {
+    padding: 14px;
+    font-weight: 600;
+    border-bottom: 1px solid #eee;
+}
+
+.dropdown-item {
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.dropdown-item:hover {
+    background: #f4f6f9;
+}
+
+.dropdown-item.danger {
+    color: #e74c3c;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ======================================================
+   HAMBURGER BUTTON
+====================================================== */
+
+.hamburger-btn {
+    width: 42px;
+    height: 42px;
+    border: none;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 12px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.hamburger-btn:hover {
+    transform: scale(1.05);
+}
+
+.hamburger-btn span {
+    width: 18px;
+    height: 2px;
+    background: #333;
+    margin: 2px 0;
+    transition: .3s;
+}
+
+/* Active animation */
+.hamburger-btn.active span:nth-child(1) {
+    transform: rotate(45deg) translate(4px, 4px);
+}
+
+.hamburger-btn.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger-btn.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* ======================================================
+   CONTENT AREA
+====================================================== */
+
+.content {
+    flex: 1;
+    padding: 20px;
+    margin-top: 70px;
+    /* agar tidak ketutup topbar */
+}
+
+/* ======================================================
+   FOOTER
+====================================================== */
+
+.footer {
+    background: white;
+    border-top: 1px solid #ddd;
+    text-align: center;
+    padding: 12px;
+    font-size: 13px;
+}
+
+/* ======================================================
+   TOAST
+====================================================== */
+
+.toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: #2ecc71;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 10px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: .3s;
+    z-index: 3000;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.toast.error {
+    background: #e74c3c;
+}
+
+/* ======================================================
+   MODAL
+====================================================== */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 4000;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ======================================================
+   RESPONSIVE
+====================================================== */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .topbar-title {
+        font-size: 15px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+    .topbar {
+        left: 0;
+        padding: 0 12px;
+    }
+
+    .content {
+        margin-top: 70px;
+    }
+
+    .topbar-datetime {
+        display: none;
+    }
+}
